@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>GET e POST</title>
+</head>
+<body>
+
+<h1>Projeto GET e POST</h1>
+
+<h2>GET</h2>
+<form onsubmit="enviarGET(event)">
+    Nome: <input type="text" id="nomeGet" required><br><br>
+    Email: <input type="email" id="emailGet" required><br><br>
+    Senha: <input type="password" id="senhaGet" required><br><br>
+    <button type="submit">Enviar GET</button>
+</form>
+
+<hr>
+
+<h2>POST</h2>
+<form onsubmit="enviarPOST(event)">
+    Nome: <input type="text" id="nomePost" required><br><br>
+    Email: <input type="email" id="emailPost" required><br><br>
+    Senha: <input type="password" id="senhaPost" required><br><br>
+    <button type="submit">Enviar POST</button>
+</form>
+
+<h2>Resultado:</h2>
+<div id="resultado"></div>
+
+<script>
+
+function enviarGET(event) {
+    event.preventDefault();
+
+    let nome = document.getElementById("nomeGet").value;
+    let email = document.getElementById("emailGet").value;
+    let senha = document.getElementById("senhaGet").value;
+
+    // envia pra URL (simulando GET real)
+    window.location.search = `?nome=${nome}&email=${email}&senha=${senha}`;
+}
+
+
+function mostrarGET() {
+    let params = new URLSearchParams(window.location.search);
+
+    let nome = params.get("nome");
+    let email = params.get("email");
+    let senha = params.get("senha");
+
+    if (nome && email && senha) {
+        document.getElementById("resultado").innerHTML =
+            `<b>GET</b><br>
+             Nome: ${nome}<br>
+             Email: ${email}<br>
+             Senha: ${senha}`;
+    }
+}
+
+function enviarPOST(event) {
+    event.preventDefault();
+
+    let nome = document.getElementById("nomePost").value;
+    let email = document.getElementById("emailPost").value;
+    let senha = document.getElementById("senhaPost").value;
+
+    document.getElementById("resultado").innerHTML =
+        `<b>POST</b><br>
+         Nome: ${nome}<br>
+         Email: ${email}<br>
+         Senha: ${senha}`;
+}
+
+
+window.onload = mostrarGET;
+</script>
+
+</body>
+</html>
